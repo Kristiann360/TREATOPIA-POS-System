@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Spectral:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" 
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" 
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>Treatopia POS</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5eeff 0%, #e8d9ff 100%);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(to right, #9c6ade, #b388eb);
+      color: white;
+      font-family: 'Spectral', serif;
+      font-weight: 700;
+      font-size: 28px;
+      text-align: center;
+      padding: 15px 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: relative;
+    } 
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    }
+
+    .container {
+      display: flex;
+      height: calc(100vh - 70px);
+      background-color: #fff;
+      margin: 0 auto;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      overflow: hidden;
+      max-width: 1400px;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #f8f4ff;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #e8e0ff;
+    }
+
+    .sidebar button {
+      border: none;
+      background: white;
+      padding: 16px 15px;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid #f0e6ff;
+      color: #555;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar button:hover {
+      background-color: #f0e6ff;
+      color: #7e57c2;
+      transform: translateX(5px);
+    }
+
+    .sidebar button.active {
+      background: linear-gradient(to right, #b388eb, #9c6ade);
+      color: white;
+      box-shadow: 0 4px 8px rgba(156, 106, 222, 0.3);
+    }
+
+    .menu-title {
+      background: linear-gradient(to right, #9c6ade, #b388eb);
+      color: white;
+      font-weight: 700;
+      text-align: center;
+      padding: 20px;
+      font-size: 20px;
+      font-family: 'Spectral', serif;
+    }
+
+    .main {
+      flex: 1;
+      padding: 25px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      overflow-y: auto;
+      background-color: #fff;
+    }
+
+    .category-title {
+      color: #7e57c2;
+      font-size: 26px;
+      font-weight: 700;
+      align-self: flex-start;
+      margin-bottom: 25px;
+      font-family: 'Spectral', serif;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #f0e6ff;
+      width: 100%;
+      text-align: center;
+    }
+
+    .items {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .item {
+      background: linear-gradient(135deg, #f8f4ff 0%, #f0e6ff 100%);
+      border-radius: 15px;
+      width: 160px;
+      height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      color: #333;
+      margin: 10px;
+      padding: 20px 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+      border: 2px solid #f0e6ff;
+    }
+
+    .item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(156, 106, 222, 0.2);
+      border-color: #b388eb;
+    }
+
+    .item-name {
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 10px;
+      color: #5d4037;
+    }
+
+    .item-price {
+      font-size: 16px;
+      color: #7e57c2;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .right-panel {
+      width: 320px;
+      background: #faf7fd;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 1px solid #e8e0ff;
+    }
+
+    .cart {
+      padding: 25px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .cart h3 {
+      color: #7e57c2;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      font-family: 'Spectral', serif;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e8e0ff;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e8e0ff;
+      padding: 12px 0;
+      font-size: 15px;
+    }
+
+    .remove-btn {
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .remove-btn:hover {
+      background: #ff5252;
+      transform: scale(1.1);
+    }
+
+    .checkout {
+      padding: 18px;
+      background: linear-gradient(to right, #9c6ade, #b388eb);
+      color: white;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 18px;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .checkout:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(156, 106, 222, 0.4);
+    }
+
+    .total {
+      text-align: right;
+      font-weight: 700;
+      margin-top: 20px;
+      color: #5d4037;
+      font-size: 20px;
+      padding: 15px 0;
+      border-top: 2px solid #e8e0ff;
+    }
+
+    .sales-button {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      background: linear-gradient(to right, #9c6ade, #b388eb);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 12px 25px;
+      text-decoration: none;
+      border: none;
+      box-shadow: 0 4px 12px rgba(156, 106, 222, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sales-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(156, 106, 222, 0.4);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        height: auto;
+      }
+      
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #e8e0ff;
+      }
+      
+      .right-panel {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid #e8e0ff;
+      }
+      
+      .sales-button {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin: 15px auto;
+        display: block;
+        width: 200px;
+        justify-content: center;
+      }
+      
+      .items {
+        gap: 15px;
+      }
+      
+      .item {
+        width: 140px;
+        height: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>TREATOPIA POS</header>
+
+  <div class="container">
+    
+    <div class="sidebar">
+      <div class="menu-title">MENU</div>
+      <a href="sales.html" class="sales-button">
+        <i class="fas fa-chart-bar"></i> SALES RECORDS
+      </a>
+      <button class="active" onclick="showMenu('Mini Pancakes')">
+        <i class="fas fa-pancakes"></i> MINI PANCAKES
+      </button>
+      <button onclick="showMenu('Croffles')">
+        <i class="fas fa-cookie"></i> CROFFLES
+      </button>
+      <button onclick="showMenu('Churros')">
+        <i class="fas fa-stick"></i> CHURROS
+      </button>
+      <button onclick="showMenu('Fridge Faves')">
+        <i class="fas fa-ice-cream"></i> FRIDGE FAVES
+      </button>
+      <button onclick="showMenu('Tiramisu')">
+        <i class="fas fa-cake"></i> TIRAMISU
+      </button>
+    </div>
+
+    <div class="main" id="mainSection">
+      <div class="category-title" id="categoryTitle">MINI PANCAKES</div>
+      <div class="items" id="itemList"></div>
+    </div>
+
+    <div class="right-panel" id="rightPanel">
+      <div class="cart" id="cart">
+        <h3>ORDER SUMMARY</h3>
+        <div id="cartItems"></div>
+        <div class="total" id="total">Total: ₱0</div>
+      </div>
+      <button class="checkout" onclick="checkout()">CHECKOUT</button>
+    </div>
+  </div>
+
+  <script>
+    const menu = {
+      'Mini Pancakes': ['Nutella', 'White Chocolate', 'Matcha', 'Biscoff'],
+      'Croffles': ['Nutella', 'White Chocolate','Matcha','Mango Graham','Oreo','Biscoff','Strawberry'],
+      'Churros': ['Nutella Dip', 'White Choco Dip', 'Biscoff Dip'],
+      'Fridge Faves': ['Nutella Cheesecake', 'Oreo Cheesecake', 'Banana Pudding','Biscoff Cheesecake'],
+      'Tiramisu': ['Classic', 'Matcha', 'Oreo','Biscoff','Strawberry']
+    };
+
+    const prices = {
+      'Mini Pancakes': { 
+        'Nutella': 85, 
+        'White Chocolate': 85, 
+        'Matcha': 85, 
+        'Biscoff': 90 
+      },
+      'Croffles': { 
+        'Nutella': 115, 
+        'White Chocolate': 115, 
+        'Matcha': 115, 
+        'Mango Graham': 140,
+        'Oreo': 140,
+        'Biscoff': 150,
+        'Strawberry': 150,
+      },
+      'Churros': { 
+        'Nutella Dip': 70, 
+        'White Choco Dip': 75, 
+        'Biscoff Dip': 90 
+      },
+      'Fridge Faves': { 
+        'Nutella Cheesecake': 220, 
+        'Oreo Cheesecake': 230, 
+        'Banana Pudding': 240, 
+        'Biscoff Cheesecake': 120
+      },
+      'Tiramisu': { 
+        'Classic': 200, 
+        'Matcha': 200, 
+        'Oreo': 210,
+        'Biscoff': 220,
+        'Strawberry':220
+      }
+    };
+
+    let cart = [];
+
+    function showMenu(category) {
+      document.getElementById('categoryTitle').textContent = category.toUpperCase();
+      const items = menu[category];
+      const itemList = document.getElementById('itemList');
+      
+      itemList.innerHTML = items.map(item => {
+        const itemPrice = prices[category]?.[item] || '—';
+        return `
+          <div class='item' onclick="addToCart('${category}', '${item}')">
+            <div class="item-name">${item}</div>
+            <div class="item-price">₱${itemPrice}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.sidebar button').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = Array.from(document.querySelectorAll('.sidebar button'))
+        .find(btn => btn.textContent.toLowerCase().includes(category.toLowerCase().split(' ')[0]));
+      if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    function addToCart(category, itemName) {
+      const price = prices[category]?.[itemName] || 0;
+      const existing = cart.find(i => i.name === itemName && i.category === category);
+
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ category, name: itemName, price, qty: 1 });
+      }
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartContainer = document.getElementById('cartItems');
+      const totalDisplay = document.getElementById('total');
+
+      cartContainer.innerHTML = cart.map((item, index) => `
+        <div class="cart-item">
+          <span>${item.name} x${item.qty}</span>
+          <span>₱${item.price * item.qty}</span>
+          <button class="remove-btn" onclick="removeItem(${index})">×</button>
+        </div>
+      `).join('');
+
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      totalDisplay.textContent = `Total: ₱${total}`;
+    }
+
+    function removeItem(index) {
+      if (cart[index].qty > 1) {
+        cart[index].qty--;
+      } else {
+        cart.splice(index, 1);
+      }
+      updateCart();
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Cart is empty!");
+        return;
+      }
+
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      const saleData = {
+        date: new Date().toLocaleDateString('en-PH'),
+        items: cart.map(item => `${item.name} x${item.qty}`).join(', '),
+        total: `₱${total}`
+      };
+
+      let sales = JSON.parse(localStorage.getItem('salesRecords')) || [];
+      sales.push(saleData);
+      localStorage.setItem('salesRecords', JSON.stringify(sales));
+
+      alert("Thank you for your purchase! Sale recorded.");
+      cart = [];
+      updateCart();
+    }
+
+    // Initialize the menu with Mini Pancakes as default
+    showMenu('Mini Pancakes');
+  </script>
+</body>
+</html>
